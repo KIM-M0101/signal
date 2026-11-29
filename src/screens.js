@@ -559,7 +559,7 @@ function TodayCard({ today, diary, signal, now, night, onDiary, onSignals, onOpe
 
 // 5-1. 1:1 채팅방
 export function Chat({
-  person, affinity, messages, value, onChange, onSend, onBack, onEdit, pending, error, connection, usage, onBazeNotice,
+  person, affinity, messages, value, onChange, onSend, onBack, onEdit, pending, error, connection,
   unreadSignals, onDiary, onSignals,
 }) {
   const list = useRef(null);
@@ -589,13 +589,9 @@ export function Chat({
       <Pressable accessibilityRole="button" accessibilityLabel={'시그널 보관함' + (unreadSignals ? `, 새 시그널 ${unreadSignals}개` : '')} onPress={onSignals} style={s.iconButton}>
         <Icon name="mail" color={C.ink} />{unreadSignals ? <View style={s.dot} /> : null}</Pressable>
     </View>
-    {connection.provider === 'baze' ? <View style={[s.connection, s.bazeStatus]}>
-      <View style={s.flex}>
-        <Text style={s.note}>{connection.available ? '베이즈 · GPT-6 Luna · 테스트' : '베이즈 테스트 서버에 연결할 수 없어요.'}</Text>
-        {usage ? <Text style={s.note}>최근 답장 · 입력 {usage.input} / 출력 {usage.output}토큰</Text> : null}
-      </View>
-      <Pressable accessibilityRole="button" style={s.bazeInfoButton} onPress={onBazeNotice}><Text style={s.segmentLabel}>전송 안내</Text></Pressable>
-    </View> : connection.available === false ? <View style={s.connection}><Text style={s.note}>로컬 AI 서버에 연결할 수 없어요. 서버를 켜면 답장을 받을 수 있어요.</Text></View> : null}
+    {connection.available === false ? <View style={s.connection}><Text style={s.note}>{connection.provider === 'baze'
+      ? 'AI 서버에 연결할 수 없어요. 서버를 켜면 답장을 받을 수 있어요.'
+      : '로컬 AI 서버에 연결할 수 없어요. 서버를 켜면 답장을 받을 수 있어요.'}</Text></View> : null}
     <ScrollView ref={list} style={s.flex} contentContainerStyle={s.messages} onContentSizeChange={scrollToEnd}
       onLayout={scrollToEnd} onScroll={({ nativeEvent: { contentSize, layoutMeasurement, contentOffset } }) => {
         nearEnd.current = contentSize.height - layoutMeasurement.height - contentOffset.y < 100;

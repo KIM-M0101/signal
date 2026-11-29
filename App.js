@@ -41,7 +41,6 @@ function HaruSignal() {
   const [connection, setConnection] = useState({ available: null, provider: null });
   const [bazeConsent, setBazeConsent] = useState(false);
   const [bazeNotice, setBazeNotice] = useState(false);
-  const [bazeUsage, setBazeUsage] = useState({});
   const [dialog, setDialog] = useState(null);
   const [now, setNow] = useState(() => new Date());
   const [freshDiary, setFreshDiary] = useState(null);
@@ -402,7 +401,6 @@ function HaruSignal() {
       }
       const result = safe ? { reply: safe, source: 'safety' } : await getReply(character, currentUser(dataRef.current).profile, thread, bazeConsent);
       await saveUser(current => addReply(current, id, newMessage('assistant', result.reply, result.source)));
-      if (result.usage) setBazeUsage(current => ({ ...current, [id]: result.usage }));
     } catch (failure) {
       setChatErrors(current => ({ ...current, [id]: failure.message || '답장을 받지 못했어요.' }));
     } finally {
@@ -671,7 +669,7 @@ function HaruSignal() {
           value={drafts[person.id] ?? ''} onChange={value => setDrafts(current => ({ ...current, [person.id]: value }))}
           onSend={(value, retryId) => void send(person, value, retryId)} onBack={() => go('house')}
           onEdit={() => editCharacter(user.characters.indexOf(person), 'chat')} pending={Boolean(pending[person.id])}
-          error={chatErrors[person.id]} connection={connection} usage={bazeUsage[person.id]} onBazeNotice={() => setBazeNotice(true)}
+          error={chatErrors[person.id]} connection={connection}
           unreadSignals={unreadSignals} onDiary={() => openDiary('house')}
           onSignals={() => go('signals')} />
           : <ScrollView ref={scroll} key={route} style={s.flex} contentContainerStyle={s.scrollBody} keyboardShouldPersistTaps="handled">{body}</ScrollView>}
