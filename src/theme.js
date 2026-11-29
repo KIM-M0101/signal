@@ -200,6 +200,9 @@ const base = {
   record: { ...row, minHeight: 70, gap: 12, padding: 12, borderRadius: 18, backgroundColor: C.paper, ...shadow },
   recordDate: { width: 46, height: 46, alignItems: 'center', justifyContent: 'center', borderRadius: 14, backgroundColor: C.cream },
   recordDetail: { padding: 16, gap: 8, borderRadius: 20, backgroundColor: C.paper, ...shadow },
+  privacyCard: { paddingHorizontal: 16, paddingVertical: 4, borderRadius: 20, backgroundColor: C.paper, ...shadow },
+  privacySection: { paddingVertical: 14, gap: 8 },
+  privacyDivider: { height: StyleSheet.hairlineWidth, backgroundColor: C.border },
 
   // 시그널(밤)
   nightCardBox: { gap: 10, padding: 16, borderRadius: 20, backgroundColor: C.nightCard, borderWidth: 1, borderColor: C.nightLine },
@@ -230,7 +233,9 @@ const base = {
   resultEmoji: { fontSize: 44, lineHeight: 52 },
 
   // 설정·모달
-  settingsRow: { ...row, justifyContent: 'space-between', minHeight: 56, paddingHorizontal: 14, gap: 8, borderRadius: 16, backgroundColor: C.paper, ...shadow },
+  settingsGroup: { paddingHorizontal: 14, paddingVertical: 4, borderRadius: 20, backgroundColor: C.paper, ...shadow },
+  settingsDivider: { height: StyleSheet.hairlineWidth, backgroundColor: C.border },
+  settingsRow: { ...row, justifyContent: 'space-between', minHeight: 56, paddingHorizontal: 0, gap: 8 },
   characterRow: { ...row, gap: 10, padding: 12, borderRadius: 18, backgroundColor: C.paper, ...shadow },
   modalLayer: { flex: 1, padding: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: '#1D193866' },
   sheetLayer: { flex: 1, justifyContent: 'flex-end', alignItems: 'center', backgroundColor: '#1D193855' },
