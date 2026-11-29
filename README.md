@@ -103,7 +103,7 @@ npm.cmd run ai:compare:baze
 7. 현재 파일 목록
 
 - `README.md`: 프로젝트 소개와 실행 방법
-- `TEAM_SETUP.md`: 팀원용 실행 가이드, `start-harusignal.bat`: Windows 더블클릭 실행
+- `TEAM_SETUP.md`: 팀원용 실행 가이드, `start-harusignal.bat`: Windows 더블클릭 실행(로컬 AI), `start-harusignal-baze.bat`: 베이즈 GPT-6 Luna API로 더블클릭 실행
 - `SCREEN_SPEC.md`, `USER_FLOW.md`: 화면 명세와 사용자 흐름
 - `PRD.md`: 목표, 범위 결정(계정·호감도·시그널 규칙), 안전 원칙
 - `AGENTS.md`: 작업 원칙, 개인정보 보호, 범위 제한 및 AI 응답 지침
