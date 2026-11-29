@@ -401,7 +401,7 @@ export function CharacterSetup({
           placeholder="예: 짧고 차분하게 이야기해 주세요" /> : null}
       </ChoiceGroup>
       <ChoiceGroup label="반말 모드" required>
-        <Segment value={person.casual} disabled={busy} onChange={casual => onChange({ casual })} options={[[true, '켜기'], [false, '끄기']]} />
+        <Segment value={person.casual} disabled={busy} onChange={casual => onChange({ casual })} options={[[true, 'ON'], [false, 'OFF']]} />
       </ChoiceGroup>
 
       <View style={[s.preview, { backgroundColor: color.soft, borderColor: color.border }]} accessibilityLabel="말투 미리보기">
@@ -975,8 +975,10 @@ export function Settings({ profile, characters, affinity, guest, background, onB
     <Header title="설정" />
     <View style={s.content}>
       <Text style={s.sectionDate}>내 프로필</Text>
-      <SettingsRow onPress={onEditProfile} detail={guest ? '로그인 계정 없음 · 이 기기에서만 사용 중' : `아이디 ${profile.loginId}`}>{profile.nickname} 프로필 수정</SettingsRow>
-      {guest ? <SettingsRow onPress={onRegister} detail="만들어 두면 로그아웃해도 다시 들어올 수 있어요. 기록은 그대로 이어져요.">로그인 계정 만들기</SettingsRow> : null}
+      <View style={s.settingsGroup}>
+        <SettingsRow onPress={onEditProfile} detail={guest ? '로그인 계정 없음 · 이 기기에서만 사용 중' : `아이디 ${profile.loginId}`}>{profile.nickname} 프로필 수정</SettingsRow>
+        {guest ? <><View style={s.settingsDivider} /><SettingsRow onPress={onRegister} detail="만들어 두면 로그아웃해도 다시 들어올 수 있어요. 기록은 그대로 이어져요.">로그인 계정 만들기</SettingsRow></> : null}
+      </View>
       <Text style={s.sectionDate}>상대방 프로필</Text>
       {characters.map((person, index) => <View key={person.id} style={[s.characterRow, { flexDirection: 'column', alignItems: 'stretch' }]}>
         <View style={s.row}>
@@ -990,9 +992,13 @@ export function Settings({ profile, characters, affinity, guest, background, onB
       <Text style={s.sectionDate}>화면</Text>
       <BackgroundPicker value={background} onSave={onBackground} />
       <Text style={s.sectionDate}>개인정보와 기록</Text>
-      <SettingsRow onPress={onPrivacy}>개인정보 안내</SettingsRow>
-      <SettingsRow danger onPress={() => onRemove({ type: 'records' })} detail="일기, 채팅, 시그널을 지워요. 프로필은 남아요.">기록 삭제</SettingsRow>
-      <SettingsRow danger onPress={() => onRemove({ type: 'account' })} detail="계정과 모든 기록을 이 기기에서 지워요.">계정·내 프로필 삭제</SettingsRow>
+      <View style={s.settingsGroup}>
+        <SettingsRow onPress={onPrivacy}>개인정보 안내</SettingsRow>
+        <View style={s.settingsDivider} />
+        <SettingsRow danger onPress={() => onRemove({ type: 'records' })} detail="일기, 채팅, 시그널을 지워요. 프로필은 남아요.">기록 삭제</SettingsRow>
+        <View style={s.settingsDivider} />
+        <SettingsRow danger onPress={() => onRemove({ type: 'account' })} detail="계정과 모든 기록을 이 기기에서 지워요.">계정·내 프로필 삭제</SettingsRow>
+      </View>
       {guest ? <Text style={s.note}>계정이 없을 때는 로그아웃할 수 없어요. 로그아웃하면 이 기록에 다시 들어올 방법이 없기 때문이에요.</Text>
         : <Action kind="soft" onPress={onLogout}>로그아웃</Action>}
     </View>
@@ -1014,7 +1020,12 @@ export function Privacy({ onBack, provider }) {
   return <View style={s.page}>
     <Header title="개인정보 안내" onBack={onBack} />
     <View style={s.content}>
-      {rows.map(([title, body]) => <View key={title} style={s.recordDetail}><Text style={s.label}>{title}</Text><Text style={s.body}>{body}</Text></View>)}
+      <View style={s.privacyCard}>
+        {rows.map(([title, body], index) => <React.Fragment key={title}>
+          <View style={s.privacySection}><Text style={s.label}>{title}</Text><Text style={s.body}>{body}</Text></View>
+          {index < rows.length - 1 ? <View style={s.privacyDivider} /> : null}
+        </React.Fragment>)}
+      </View>
       <Text style={s.note}>시연과 테스트에는 실제 이름·사진 대신 합성 이름과 기본 아바타를 사용해 주세요.</Text>
     </View>
   </View>;
