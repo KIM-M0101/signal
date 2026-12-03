@@ -11,9 +11,14 @@ export const CHARACTER_GENDERS = ['여성', '남성', '설정하지 않음'];
 export const MOODS = Object.freeze([
   { emoji: '😊', label: '아주 좋아요', question: '오늘 가장 좋았던 장면은 무엇이었나요?' },
   { emoji: '🙂', label: '괜찮아요', question: '오늘 해낸 작은 일 하나를 들려주세요.' },
-  { emoji: '😐', label: '그저 그래요', question: '별일 없던 하루에도 기억하고 싶은 순간이 있었나요?' },
+  { emoji: '😐', label: '별로예요', question: '오늘 마음에 걸리거나 아쉬웠던 순간이 있었나요?' },
   { emoji: '😔', label: '조금 처졌어요', question: '오늘 마음을 무겁게 한 일이 있었나요? 편하게 적어도 괜찮아요.' },
   { emoji: '😣', label: '힘들었어요', question: '힘든 하루를 버텨낸 순간이 있었나요? 있는 그대로 적어 주세요.' },
+  { emoji: '😢', label: '슬퍼요', question: '오늘 슬프게 느껴진 일이 있었나요? 하고 싶은 만큼만 적어 주세요.' },
+  { emoji: '😞', label: '속상해요', question: '속상한 마음이 든 순간이 있었나요? 편하게 이야기해 주세요.' },
+  { emoji: '😌', label: '뿌듯해요', question: '스스로 뿌듯하게 느낀 순간은 무엇이었나요?' },
+  { emoji: '😒', label: '질투나요', question: '질투가 난 순간이 있었나요? 편하게 이야기해 주세요.' },
+  { emoji: '😆', label: '즐거워요', question: '오늘 즐거웠던 순간은 무엇이었나요?' },
 ]);
 export const STAGES = Object.freeze([
   { min: 0, name: '알아가는 중' },

@@ -116,7 +116,7 @@ const base = {
   // 첫 화면
   intro: { flexGrow: 1, justifyContent: 'center', gap: 14, paddingHorizontal: 24, paddingTop: 24, paddingBottom: 32, backgroundColor: 'transparent' },
   introArt: { borderRadius: 28, backgroundColor: '#F2EAFC', marginBottom: 6 },
-  introTitle: { color: C.ink, fontSize: 40, lineHeight: 50, fontWeight: '700', letterSpacing: -1.6 },
+  introTitleWrap: { alignSelf: 'flex-start' },
 
   // 상대방 설정
   photoRow: { ...row, gap: 14 },
@@ -181,8 +181,8 @@ const base = {
   send: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 22, backgroundColor: C.accent },
 
   // 일기
-  moods: { flexDirection: 'row', gap: 6 },
-  mood: { flex: 1, minWidth: 0, alignItems: 'center', gap: 3, paddingVertical: 11, paddingHorizontal: 2, borderRadius: 16, ...border, backgroundColor: C.paper },
+  moods: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  mood: { width: '18.3%', flexGrow: 0, flexShrink: 0, alignItems: 'center', gap: 3, paddingVertical: 9, paddingHorizontal: 1, borderRadius: 16, ...border, backgroundColor: C.paper },
   moodActive: { borderColor: C.accent, backgroundColor: C.lilac },
   moodError: { borderColor: C.danger },
   moodEmoji: { fontSize: 28, lineHeight: 34 },

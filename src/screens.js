@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Animated, Easing, Image, Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
-import Svg, { Circle, Defs, Ellipse, LinearGradient, Path, Rect, Stop, SvgXml } from 'react-native-svg';
+import Svg, { Circle, Defs, Ellipse, LinearGradient, Path, Rect, Stop, SvgXml, Text as SvgText } from 'react-native-svg';
 import { ART } from './art.js';
 import {
   AVATARS, CHARACTER_COLORS, CHARACTER_GENDERS, MAX_DIARY, MAX_ENTRY, MAX_NOTE, MOODS, RELATIONS, STYLES, USER_GENDERS,
@@ -185,6 +185,31 @@ function Brand({ night }) {
     <Text style={[s.brandWord, night && { color: C.nightMuted }]}>HARU SIGNAL</Text></View>;
 }
 
+function BrandTitle() {
+  return <View accessible accessibilityRole="header" accessibilityLabel="하루시그널" style={s.introTitleWrap}>
+    <Svg width={230} height={64} viewBox="0 0 230 64" accessible={false} aria-hidden="true"
+      accessibilityElementsHidden importantForAccessibility="no-hide-descendants" focusable={false}>
+      <Defs>
+        <LinearGradient id="brandTitleJelly" x1="0" y1="0" x2="1" y2="0">
+        <Stop offset="0%" stopColor="#FFF9FF" />
+        <Stop offset="12%" stopColor="#F4DEFF" />
+        <Stop offset="30%" stopColor="#D9B2FF" />
+        <Stop offset="52%" stopColor="#B581ED" />
+        <Stop offset="76%" stopColor="#9256D1" />
+        <Stop offset="100%" stopColor="#7138AF" />
+        </LinearGradient>
+      </Defs>
+      <SvgText x={4} y={47} fontFamily="Pretendard-Bold" fontSize={42} fontWeight="700"
+        fill="#7659A6" stroke="#7659A6" strokeWidth={7} strokeLinejoin="round" opacity={0.58} aria-hidden="true" focusable={false}>하루시그널</SvgText>
+      <SvgText x={4} y={42} fontFamily="Pretendard-Bold" fontSize={42} fontWeight="700"
+        fill="#FFFFFF" stroke="#FFFFFF" strokeWidth={9} strokeLinejoin="round" aria-hidden="true" focusable={false}>하루시그널</SvgText>
+      <SvgText x={4} y={42} fontFamily="Pretendard-Bold" fontSize={42} fontWeight="700"
+        fill="url(#brandTitleJelly)" stroke="#A766DA" strokeWidth={3} strokeLinejoin="round"
+        aria-hidden="true" focusable={false}>하루시그널</SvgText>
+    </Svg>
+  </View>;
+}
+
 function Header({ title, onBack, tag, right, night = false }) {
   const ink = night ? C.nightText : C.ink;
   return <View style={[s.header, night && s.headerNight]}>
@@ -287,7 +312,7 @@ export function Intro({ hasPending, onStart, onResume, onLogin, onPrivacy, notic
     {notice ? <Notice>{notice}</Notice> : null}
     <View style={s.introArt}><Orbit /></View>
     <Brand />
-    <Text accessibilityRole="header" style={s.introTitle}>하루시그널</Text>
+    <BrandTitle />
     <Text style={s.body}>하루의 이야기를 남기면, 상대방이 보내는 시그널을 만나요.</Text>
     {hasPending ? <Action icon="arrow" onPress={onResume}>이어서 설정하기</Action> : null}
     <Action icon={hasPending ? undefined : 'arrow'} kind={hasPending ? 'soft' : 'primary'} onPress={onStart}>
@@ -676,7 +701,9 @@ export function DiaryWrite({ date, value, onChange, onSubmit, onBack, errors = {
             accessibilityState={{ checked: value.emoji === item.emoji, disabled: busy }} disabled={busy}
             onPress={() => onChange({ emoji: item.emoji })} style={[s.mood, value.emoji === item.emoji && s.moodActive, errors.emoji && s.moodError]}>
             <Text style={s.moodEmoji}>{item.emoji}</Text>
-            <Text style={[s.moodLabel, value.emoji === item.emoji && s.chipLabel]}>{item.label.replace(' ', '\n')}</Text>
+            <Text style={[s.moodLabel, value.emoji === item.emoji && s.chipLabel]}>
+              {item.label.replace(' ', '\n').replace('힘들었어요', '힘들었\n어요').replace('뿌듯해요', '뿌듯\n해요')}
+            </Text>
           </Pressable>)}
         </View>
         {errors.emoji ? <Text accessibilityLiveRegion="polite" style={s.dangerText}>{errors.emoji}</Text> : null}
@@ -895,7 +922,6 @@ export function SenderPick({ signal, characters, onSubmit, onBack, busy, error }
       <Text style={[s.note, s.nightMuted]}>한 시그널에는 한 번만 추측할 수 있어요. 선택하기를 누르기 전에는 바꿀 수 있어요.</Text>
       {error ? <Notice danger>{error}</Notice> : null}
       <Action disabled={!choice || busy} onPress={() => onSubmit(choice)}>{busy ? '확인하는 중…' : '선택하기'}</Action>
-      <Action kind="nightSoft" disabled={busy} onPress={onBack}>시그널 다시 보기</Action>
     </View>
   </View>;
 }
@@ -995,8 +1021,7 @@ export function Settings({ profile, characters, affinity, guest, background, onB
         <View style={s.settingsDivider} />
         <SettingsRow danger onPress={() => onRemove({ type: 'account' })} detail="계정과 모든 기록을 이 기기에서 지워요.">계정·내 프로필 삭제</SettingsRow>
       </View>
-      {guest ? <Text style={s.note}>계정이 없을 때는 로그아웃할 수 없어요. 로그아웃하면 이 기록에 다시 들어올 방법이 없기 때문이에요.</Text>
-        : <Action kind="soft" onPress={onLogout}>로그아웃</Action>}
+      {!guest ? <Action kind="soft" onPress={onLogout}>로그아웃</Action> : null}
     </View>
   </View>;
 }
